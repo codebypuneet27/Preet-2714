@@ -1,0 +1,222 @@
+<!DOCTYPE html><html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>I Love You ❤️</title>
+  <style>
+    :root{
+      --bg: #0f0c29;
+      --bg2:#302b63;
+      --bg3:#24243e;
+      --accent:#ff3b6a;
+      --light:#fff5f7;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+      background: linear-gradient(135deg,var(--bg),var(--bg2),var(--bg3));
+      color:#fff;
+      overflow-x:hidden;
+    }
+    .wrap{
+      display:grid;
+      grid-template-columns: 1fr auto;
+      min-height:100vh;
+      align-items:center;
+      padding: clamp(16px, 4vw, 40px);
+      gap: 24px;
+    }
+    .center{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      gap:24px;
+    }
+    h1{
+      font-weight:800;
+      font-size: clamp(28px, 6vw, 48px);
+      line-height:1.1;
+      margin:0;
+      letter-spacing:0.5px;
+      text-shadow: 0 6px 30px rgba(255,59,106,.35);
+    }
+    p{opacity:.9;margin:0}a.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+  background: radial-gradient(120% 120% at 30% 20%, #ff7aa2, var(--accent));
+  color:white;
+  padding:14px 22px;
+  border-radius:999px;
+  font-weight:700;
+  box-shadow:0 12px 30px rgba(255,59,106,.35);
+  transform: translateY(0);
+  transition: transform .15s ease, box-shadow .2s ease, filter .2s ease;
+  filter: drop-shadow(0 0 0 rgba(0,0,0,0));
+}
+a.btn:hover{ transform: translateY(-2px); box-shadow:0 18px 40px rgba(255,59,106,.45); }
+a.btn:active{ transform: translateY(1px) }
+
+.sidebar{
+  position:sticky;
+  top:0;
+  height:100vh;
+  width:min(96px, 20vw);
+  display:grid;
+  place-items:center;
+  padding:18px 10px;
+  border-left:2px solid rgba(255,255,255,.08);
+  background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,0));
+}
+.emoji-grid{
+  display:grid;
+  grid-template-columns: 1fr;
+  gap:10px;
+  align-content:center;
+  justify-items:center;
+  width:100%;
+  height:100%;
+  overflow:auto;
+  padding-right:4px;
+}
+.emoji{
+  font-size: 28px;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,.35));
+  user-select:none;
+  transition: transform .2s ease;
+}
+.emoji:hover{ transform: scale(1.2) rotate(-8deg); }
+
+/* Overlay */
+.overlay{
+  position:fixed; inset:0; display:grid; place-items:center; background: radial-gradient(1200px 800px at 50% 40%, rgba(255,59,106,.2), rgba(0,0,0,.75));
+  opacity:0; pointer-events:none; transition: opacity .35s ease;
+}
+body.show-love .overlay{ opacity:1; pointer-events:auto; }
+
+.love-card{
+  position:relative;
+  max-width:min(800px, 90vw);
+  text-align:center;
+  padding: clamp(24px, 4vw, 40px);
+  border-radius:28px;
+  background: linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.06));
+  border:1px solid rgba(255,255,255,.25);
+  box-shadow: 0 30px 80px rgba(0,0,0,.5);
+  backdrop-filter: blur(10px);
+}
+.love-title{
+  font-size: clamp(44px, 10vw, 100px);
+  margin:0 0 10px 0;
+  line-height:1.0;
+}
+.love-sub{ opacity:.95; font-size: clamp(16px, 2.5vw, 22px); margin-bottom: 18px; }
+
+.close{
+  margin-top:12px;
+  display:inline-block;
+  background: rgba(255,255,255,.15);
+  padding:10px 16px; border-radius:999px; color:white; text-decoration:none; font-weight:600; border:1px solid rgba(255,255,255,.28);
+}
+.close:hover{ background: rgba(255,255,255,.22); }
+
+/* Floating hearts */
+.floaters{ position:absolute; inset: -10vh -5vw; pointer-events:none; overflow:hidden; }
+.heart{ position:absolute; font-size:22px; opacity:.9; animation: rise linear forwards; }
+@keyframes rise{
+  from{ transform: translateY(20vh) scale(.8) rotate(0deg); opacity:0 }
+  to{ transform: translateY(-120vh) scale(1.4) rotate(12deg); opacity:1 }
+}
+
+/* Responsive: hide sidebar on tiny screens */
+@media (max-width: 520px){
+  .wrap{ grid-template-columns: 1fr; }
+  .sidebar{ height:auto; width:100%; position:relative; border-left:none; border-top:2px solid rgba(255,255,255,.08); }
+  .emoji-grid{ grid-template-columns: repeat(12, 1fr); gap:8px; padding:10px 0; }
+  .emoji{ font-size: 22px; }
+}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <main class="center">
+      <h1>For my special one ✨</h1>
+      <p>Sambhal kar click karna jaydaad le jaunga varna</p>
+      <a href="#" id="loveLink" class="btn" aria-label="Show I Love You">
+        <span>Click / Tap to Open</span> <span>💖</span>
+      </a>
+      <p style="opacity:.8">Tum mere liye special thi <em>special ho</em> special rahogi</p>
+    </main><aside class="sidebar" aria-label="Loving emoji sidebar">
+  <div class="emoji-grid" id="emojiGrid" aria-hidden="false"></div>
+</aside>
+
+  </div>  <!-- Overlay Love Screen -->  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="loveTitle">
+    <div class="love-card">
+      <div class="floaters" id="floaters"></div>
+      <h2 class="love-title" id="loveTitle">I Love You  my wifeyyy ❤ babyy budhhi pragyaa jaanu lailaa heer and  everything in every universe️</h2>
+      <div class="love-sub">Mein shyad tumhari liye kuchh ban paya hu ya nahi nahi pataa par tum meri duniya ki sabse khoobsurat wajah ho. Tum meri muskaan ho, meri strength ho aur meri life ki sabse pyari feeling bhi. Har din tumse aur zyada pyaar karne ka mann karta hai I pray ki tumhein mujhse ek din meri tarah pyaar ho jaye</div>
+      <a href="#" class="close" id="close">Close ✨</a>
+    </div>
+  </div>  <script>
+    // Fill sidebar with many loving emojis
+    const emojis = [
+      '❤️','🩷','💕','💞','💓','💗','💖','💘','💝','💟','😘','😚','😻','😍','🥰','💋','💍','🎀','🌹','🫶','🤍','💌','🌸','✨','💫','🎉','🕊️','🧸','🍫','☁️','⭐','💐','🌷','💒'
+    ];
+    const grid = document.getElementById('emojiGrid');
+    for(let i=0;i<120;i++){
+      const s=document.createElement('div');
+      s.className='emoji';
+      s.textContent = emojis[i % emojis.length];
+      grid.appendChild(s);
+    }
+
+    // Overlay logic
+    const link = document.getElementById('loveLink');
+    const overlay = document.getElementById('overlay');
+    const closeBtn = document.getElementById('close');
+    const floaters = document.getElementById('floaters');
+
+    function showLove(e){
+      if(e) e.preventDefault();
+      document.body.classList.add('show-love');
+      spawnHearts();
+    }
+    function hideLove(e){
+      if(e) e.preventDefault();
+      document.body.classList.remove('show-love');
+      floaters.innerHTML='';
+    }
+
+    link.addEventListener('click', showLove);
+    closeBtn.addEventListener('click', hideLove);
+    overlay.addEventListener('click', (e)=>{ if(e.target===overlay) hideLove(e); });
+    document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') hideLove(e); });
+
+    // Create floating hearts animation
+    function spawnHearts(){
+      floaters.innerHTML='';
+      const symbols = ['❤️','🩷','💖','💘','💞','💓','💗','💝','✨','🌹'];
+      for(let i=0;i<80;i++){
+        const h=document.createElement('div');
+        h.className='heart';
+        h.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+        const startX = Math.random()*100; // vw
+        const delay = Math.random()*2;
+        const duration = 3 + Math.random()*4;
+        const size = 18 + Math.random()*28;
+        h.style.left = startX + 'vw';
+        h.style.bottom = (-10 + Math.random()*15) + 'vh';
+        h.style.animationDuration = duration + 's';
+        h.style.animationDelay = delay + 's';
+        h.style.fontSize = size + 'px';
+        floaters.appendChild(h);
+      }
+    }
+  </script></body>
+</html>
